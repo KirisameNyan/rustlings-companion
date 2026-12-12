@@ -20,9 +20,11 @@ const INCLUDE = [
   'package.nls.json',
   'package.nls.zh-cn.json',
   'README.md',
+  'LICENSE',
   'lib',
   'l10n',
   'media',
+  'docs',
 ];
 
 const contentTypes = `<?xml version="1.0" encoding="utf-8"?>
@@ -32,6 +34,7 @@ const contentTypes = `<?xml version="1.0" encoding="utf-8"?>
   <Default Extension="js" ContentType="application/javascript"/>
   <Default Extension="md" ContentType="text/markdown"/>
   <Default Extension="svg" ContentType="image/svg+xml"/>
+  <Default Extension="png" ContentType="image/png"/>
 </Types>
 `;
 
