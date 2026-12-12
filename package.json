@@ -1,0 +1,242 @@
+{
+  "name": "rustlings-companion",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "neko",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "rust",
+    "rustlings",
+    "exercise",
+    "learning"
+  ],
+  "l10n": "./l10n",
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rustlings",
+          "title": "%views.container.title%",
+          "icon": "media/rustlings.svg"
+        }
+      ]
+    },
+    "views": {
+      "rustlings": [
+        {
+          "id": "rustlings.exercises",
+          "name": "%views.exercises.name%"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rustlings.runCurrent",
+        "title": "%cmd.runCurrent%",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rustlings.runExercise",
+        "title": "%cmd.runExercise%",
+        "icon": "$(play)"
+      },
+      {
+        "command": "rustlings.runFile",
+        "title": "%cmd.runFile%"
+      },
+      {
+        "command": "rustlings.hint",
+        "title": "%cmd.hint%",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "rustlings.reset",
+        "title": "%cmd.reset%",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "rustlings.next",
+        "title": "%cmd.next%",
+        "icon": "$(debug-step-over)"
+      },
+      {
+        "command": "rustlings.refresh",
+        "title": "%cmd.refresh%",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rustlings.selectWorkspace",
+        "title": "%cmd.selectWorkspace%",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "rustlings.toggleShowDone",
+        "title": "%cmd.toggleShowDone%",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "rustlings.checkAll",
+        "title": "%cmd.checkAll%",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "rustlings.initExercises",
+        "title": "%cmd.initExercises%"
+      },
+      {
+        "command": "rustlings.showMenu",
+        "title": "%cmd.showMenu%"
+      },
+      {
+        "command": "rustlings.openExercise",
+        "title": "%cmd.openExercise%"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "rustlings.runExercise",
+          "when": "false"
+        },
+        {
+          "command": "rustlings.openExercise",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "rustlings.runCurrent",
+          "when": "view == rustlings.exercises",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rustlings.next",
+          "when": "view == rustlings.exercises",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rustlings.refresh",
+          "when": "view == rustlings.exercises",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rustlings.toggleShowDone",
+          "when": "view == rustlings.exercises",
+          "group": "navigation@4"
+        },
+        {
+          "command": "rustlings.selectWorkspace",
+          "when": "view == rustlings.exercises",
+          "group": "1_setup@1"
+        },
+        {
+          "command": "rustlings.checkAll",
+          "when": "view == rustlings.exercises",
+          "group": "1_setup@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rustlings.runExercise",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "inline@1"
+        },
+        {
+          "command": "rustlings.hint",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "inline@2"
+        },
+        {
+          "command": "rustlings.reset",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "inline@3"
+        },
+        {
+          "command": "rustlings.runExercise",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "1_run@1"
+        },
+        {
+          "command": "rustlings.openExercise",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "1_run@2"
+        },
+        {
+          "command": "rustlings.hint",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "2_modify@1"
+        },
+        {
+          "command": "rustlings.reset",
+          "when": "view == rustlings.exercises && viewItem == exercise",
+          "group": "2_modify@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "rustlings.runFile",
+          "when": "resourceExtname == .rs",
+          "group": "rustlings@1"
+        },
+        {
+          "command": "rustlings.hint",
+          "when": "resourceExtname == .rs",
+          "group": "rustlings@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "rustlings.workspacePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "%config.workspacePath%"
+        },
+        "rustlings.binaryPath": {
+          "type": "string",
+          "default": "rustlings",
+          "scope": "machine-overridable",
+          "markdownDescription": "%config.binaryPath%"
+        },
+        "rustlings.runOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.runOnSave%"
+        },
+        "rustlings.autoOpenNext": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.autoOpenNext%"
+        },
+        "rustlings.showDoneExercises": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.showDoneExercises%"
+        },
+        "rustlings.showCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.showCodeLens%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "smoke": "node test/smoke.js",
+    "package": "node scripts/build-vsix.js"
+  }
+}
